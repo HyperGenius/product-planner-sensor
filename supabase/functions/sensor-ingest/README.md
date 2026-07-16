@@ -24,14 +24,14 @@ supabase functions deploy sensor-ingest --no-verify-jwt
 
 ## DBスキーマの適用
 
-`poc/db/schema.sql` をSupabase Studio の SQL Editor で実行する([poc/db/README.md](../../db/README.md)参照)。
+`poc/db/schema.sql` をSupabase Studio の SQL Editor で実行する([poc/db/README.md](../../../poc/db/README.md)参照)。
 
 ## 動作確認
 
 ```bash
 EDGE_FUNCTION_URL="https://<project-ref>.supabase.co/functions/v1/sensor-ingest" \
 X_DEVICE_SECRET="<設定したシークレット>" \
-../../scripts/test-ingest.sh
+../../../poc/scripts/test-ingest.sh
 ```
 
 - `sensor_readings` / `device_heartbeats` テーブルにレコードが追加されることを
