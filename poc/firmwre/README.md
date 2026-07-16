@@ -2,7 +2,7 @@
 
 # equipment-01 書き込み手順
 
-対象デバイス: M5Stack Core2 / Gray(MPU6886 IMU搭載機種)
+対象デバイス: M5StickS3(ESP32-S3, 内蔵IMU搭載)
 
 ## 1. Arduino IDE のセットアップ
 
@@ -11,12 +11,17 @@
    - `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`
    - `https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/arduino/package_m5stack_index.json`
 3. ツール > ボードマネージャ で `M5Stack` をインストール。
-4. ツール > ボード で `M5StackS3` を選択(実機に合わせる)。
+4. ツール > ボード で実機の `M5StickS3` を選択する。
 
 ## 2. 必要ライブラリ(ライブラリマネージャから導入)
 
-- `M5Stack`(または `M5Core2`、実機に応じたコアライブラリ)
+- `M5Unified`
 - `ArduinoJson`(v6系)
+
+注意: ESP32-S3にはClassic Bluetooth(BR/EDR)が存在しないため、旧来の
+`M5Stack` / `M5Core2` ライブラリ(内部で `esp_bt_main.h` に依存)は
+S3系ボードではビルドできず、`fatal error: esp_bt_main.h: No such file or directory`
+が発生する。チップ非依存の `M5Unified` を使うこと。
 
 `WiFi.h` / `WiFiClientSecure.h` / `HTTPClient.h` は esp32 ボードパッケージに同梱。
 

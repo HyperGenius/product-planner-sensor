@@ -6,12 +6,15 @@
 // 生波形は送信しない。判定ロジックはこの機種専用にハードコードしており、
 // 複数設備向けの一般化は行わない(将来対応)。
 //
-// 対応ハードウェア: M5Stack Core2 / Gray など MPU6886 IMU搭載機種
-// 必要ライブラリ: M5Stack (or M5Core2), ArduinoJson (Arduino Library Managerから導入)
+// 対応ハードウェア: M5StickS3(ESP32-S3, 内蔵IMU搭載)
+// 必要ライブラリ: M5Unified, ArduinoJson (Arduino Library Managerから導入)
+//   ※ ESP32-S3にはClassic Bluetoothが存在しないため、旧 M5Stack / M5Core2
+//     ライブラリ(esp_bt_main.h に依存)は使用できない。M5Unifiedは
+//     チップ非依存でCore/Core2/StickC/StickS3等をまとめて扱える。
 //
 // 現場でのチューニングはコード冒頭の Tuning parameters のみ書き換えれば良いようにしている。
 
-#include <M5Stack.h>
+#include <M5Unified.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -138,9 +141,9 @@ void sendHeartbeat() {
 }
 
 void setup() {
-  M5.begin();
+  auto cfg = M5.config();
+  M5.begin(cfg);
   Serial.begin(115200);
-  M5.IMU.Init();
 
   connectWiFi();
 
@@ -167,7 +170,7 @@ void loop() {
     lastSampleMillis = now;
 
     float ax, ay, az;
-    M5.IMU.getAccelData(&ax, &ay, &az);
+    M5.Imu.getAccel(&ax, &ay, &az);
 
     // 合成加速度から静止時の重力成分(1G)を除いた動的加速度の大きさ
     float magnitude = sqrt(ax * ax + ay * ay + az * az);
